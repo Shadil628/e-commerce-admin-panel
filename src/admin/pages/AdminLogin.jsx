@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -11,15 +11,26 @@ const AdminLogin = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
+    // Authentication state
     const { loading, error, isAuthenticated } = useSelector(
         (state) => state.adminAuth
     );
 
+    // Form state
     const [formData, setFormData] = useState({
         email: "",
         password: "",
     });
+    const [showPassword, setShowPassword] = useState(false);
 
+    // Redirect authenticated admin
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigate("/admin/dashboard", { replace: true });
+        }
+    }, [isAuthenticated, navigate]);
+
+    // Handle input changes
     const handleChange = (e) => {
         setFormData({
             ...formData,
@@ -27,22 +38,16 @@ const AdminLogin = () => {
         });
     };
 
+    // Handle login
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
             await dispatch(adminLogin(formData)).unwrap();
-
-            navigate("/admin/dashboard");
-
         } catch (error) {
             console.log(error);
         }
     };
-
-    if (isAuthenticated) {
-        navigate("/admin/dashboard", { replace: true });
-    }
 
     return (
         <div className="admin-login-page">
@@ -78,14 +83,28 @@ const AdminLogin = () => {
 
                         <label>Password</label>
 
-                        <input
-                            type="password"
-                            name="password"
-                            placeholder="Enter password"
-                            value={formData.password}
-                            onChange={handleChange}
-                            required
-                        />
+                        <div className="admin-password-wrapper">
+
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                name="password"
+                                placeholder="Enter password"
+                                value={formData.password}
+                                onChange={handleChange}
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                className="admin-password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                title={showPassword ? "Hide password" : "Show password"}
+                            >
+                                {showPassword ? "🙈" : "👁"}
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -112,6 +131,7 @@ const AdminLogin = () => {
 
         </div>
     );
+
 };
 
 export default AdminLogin;

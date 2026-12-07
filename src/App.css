@@ -182,3 +182,28 @@
     border-right-color: var(--border);
   }
 }
+/* =====================================
+   GLOBAL ROOT RESET
+===================================== */
+
+html,
+body,
+#root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+#root {
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
