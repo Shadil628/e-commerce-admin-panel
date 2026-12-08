@@ -131,13 +131,21 @@ const AdminProducts = () => {
     const LOW_STOCK_LIMIT = 5;
 
     // Selected product for stock entry
+    const availableStockProducts = products.filter(
+        (product) => product.isArchived !== true
+    );
+
     const selectedStockProduct =
-        products.find(
+        availableStockProducts.find(
             (product) => String(product.id) === String(stockProductId)
-        ) || products[0] || null;
+        ) || availableStockProducts[0] || null;
 
     // Search and filter products
-    const filteredProducts = products.filter((product) => {
+    const activeProducts = products.filter(
+        (product) => product.isArchived !== true
+    );
+
+    const filteredProducts = activeProducts.filter((product) => {
         const search = searchTerm.toLowerCase();
 
         const matchesSearch =
@@ -521,7 +529,10 @@ const AdminProducts = () => {
                         return result;
                     },
                     {}
-                )
+                ),
+                isArchived: editingId
+                    ? products.find((p) => p.id === editingId)?.isArchived ?? false
+                    : false,
             };
 
             if (editingId) {
@@ -556,19 +567,29 @@ const AdminProducts = () => {
         }
     };
 
-    // Delete product
-    const handleDelete = async (id) => {
+    // Archive product
+    // Archive product
+    const handleArchive = async (id) => {
         const confirmed = window.confirm(
-            "Are you sure you want to delete this product?"
+            "Move this product to Trash?"
         );
 
         if (!confirmed) return;
 
         try {
-            await dispatch(removeProduct(id)).unwrap();
-            showMessage("Product deleted successfully!");
-        } catch {
-            showMessage("Unable to delete product.", "error");
+            await dispatch(
+                editProduct({
+                    id,
+                    product: {
+                        isArchived: true
+                    }
+                })
+            ).unwrap();
+
+            showMessage("Product moved to Trash!");
+
+        } catch (error) {
+            showMessage("Unable to archive product.", "error");
         }
     };
 
@@ -1067,7 +1088,7 @@ const AdminProducts = () => {
                                     }
                                 >
 
-                                    {products.map((product) => (
+                                    {availableStockProducts.map((product) => (
 
                                         <option
                                             key={product.id}
@@ -1314,18 +1335,18 @@ const AdminProducts = () => {
                                                         type="button"
                                                         className="edit-product-btn"
                                                         onClick={() => handleEdit(product)}
+                                                        title="Edit"
                                                     >
-                                                        Edit
+                                                        ✎
                                                     </button>
 
                                                     <button
                                                         type="button"
                                                         className="delete-product-btn"
-                                                        onClick={() =>
-                                                            handleDelete(product.id)
-                                                        }
+                                                        onClick={() => handleArchive(product.id)}
+                                                        title="Move to Trash"
                                                     >
-                                                        Delete
+                                                      ♲
                                                     </button>
                                                 </div>
                                             </td>

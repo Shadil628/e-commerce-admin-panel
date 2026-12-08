@@ -212,15 +212,16 @@ function AdminUsers() {
                                                         onClick={() =>
                                                             setSelectedUser(user)
                                                         }
+                                                        title="View user"
                                                     >
-                                                        View
+                                                        View 👁
                                                     </button>
 
                                                     <button
                                                         className={user.blocked ? "user-unblock-btn" : "user-block-btn"}
                                                         onClick={() => handleToggleBlock(user)}
                                                     >
-                                                        {user.blocked ? "Unblock" : "Block"}
+                                                        {user.blocked ? "Unblock ⊙" : "Block ⊘"}
                                                     </button>
 
                                                     <button
@@ -229,7 +230,7 @@ function AdminUsers() {
                                                             handleDelete(user.id)
                                                         }
                                                     >
-                                                        Delete
+                                                        Delete ⌫
                                                     </button>
                                                 </div>
                                             </td>

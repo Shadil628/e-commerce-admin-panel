@@ -11,6 +11,7 @@ import Dashboard from "./admin/pages/Dashboard";
 import AdminProducts from "./admin/pages/AdminProducts";
 import AdminOrders from "./admin/pages/AdminOrders";
 import AdminUsers from "./admin/pages/AdminUsers";
+import AdminTrash from "./admin/pages/AdminTrash";
 
 import AdminLayout from "./admin/components/AdminLayout";
 import AdminProtectedRoute from "./admin/components/AdminProtectedRoute";
@@ -51,6 +52,11 @@ function App() {
                         <Route
                             path="/admin/users"
                             element={<AdminUsers />}
+                        />
+
+                        <Route
+                            path="/admin/trash"
+                            element={<AdminTrash />}
                         />
 
                     </Route>

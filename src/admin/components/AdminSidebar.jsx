@@ -43,6 +43,11 @@ const AdminSidebar = () => {
                     Orders
                 </NavLink>
 
+                <NavLink to="/admin/trash">
+                    <span>♲</span>
+                    Trash
+                </NavLink>
+
             </nav>
 
             <button

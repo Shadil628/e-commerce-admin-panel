@@ -23,7 +23,7 @@
     top: 0;
     left: 0;
     bottom: 0;
-    overflow-y: auto;
+    overflow-y: hidden;
 }
 
 .admin-logo {
@@ -71,7 +71,7 @@
 }
 
 .admin-logout {
-    margin-top: 270px;
+    margin-top: 195px;
     padding: 14px;
     background: transparent;
     border: 1px solid #91ad9c;
